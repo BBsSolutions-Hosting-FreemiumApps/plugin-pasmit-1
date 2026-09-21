@@ -24,15 +24,14 @@
     });
   }
 
-  function revealAll() {
-    items.forEach((item) => item.classList.add("is-visible"));
-  }
-
   function observeItems() {
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      revealAll();
-      return;
-    }
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+    // Items already on screen stay as they are; only the ones further down
+    // are hidden first and then animated in.
+    const fold = window.innerHeight * 0.9;
+    const animated = items.filter((item) => item.getBoundingClientRect().top > fold);
+    animated.forEach((item) => item.classList.add("ctl-animate"));
 
     observer = new IntersectionObserver(
       (entries) => {
@@ -46,7 +45,7 @@
       { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
     );
 
-    items.forEach((item) => observer.observe(item));
+    animated.forEach((item) => observer.observe(item));
   }
 
   function applyFilter(category) {

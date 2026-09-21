@@ -117,19 +117,23 @@ body {
   grid-template-columns: 1fr var(--ctl-mid) 1fr;
   align-items: start;
   margin-bottom: 40px;
-  opacity: 0;
   transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
-.ctl-item.is-left {
+/* Only items below the fold start hidden, so the page reads at rest. */
+.ctl-item.ctl-animate {
+  opacity: 0;
+}
+
+.ctl-item.ctl-animate.is-left {
   transform: translateX(-40px);
 }
 
-.ctl-item.is-right {
+.ctl-item.ctl-animate.is-right {
   transform: translateX(40px);
 }
 
-.ctl-item.is-visible {
+.ctl-item.ctl-animate.is-visible {
   opacity: 1;
   transform: translateX(0);
 }
@@ -287,10 +291,14 @@ body {
   .ctl-item.is-right {
     display: block;
     padding-left: 44px;
+  }
+
+  .ctl-item.ctl-animate.is-left,
+  .ctl-item.ctl-animate.is-right {
     transform: translateY(24px);
   }
 
-  .ctl-item.is-visible {
+  .ctl-item.ctl-animate.is-visible {
     transform: translateY(0);
   }
 
@@ -327,9 +335,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ctl-item,
-  .ctl-item.is-left,
-  .ctl-item.is-right {
+  .ctl-item.ctl-animate,
+  .ctl-item.ctl-animate.is-left,
+  .ctl-item.ctl-animate.is-right {
     opacity: 1;
     transform: none;
     transition: none;
