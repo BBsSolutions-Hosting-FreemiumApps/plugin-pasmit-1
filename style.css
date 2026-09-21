@@ -1,26 +1,15 @@
 :root {
-  --color-bg: #f7f7f5;
-  --color-surface: #ffffff;
-  --color-text: #1f2328;
-  --color-text-muted: #5b6169;
-  --color-line: #d8dce1;
-  --color-accent: #d9534f;
-  --color-accent-soft: #fbeceb;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgba(20, 20, 20, 0.06), 0 8px 24px rgba(20, 20, 20, 0.06);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #16181c;
-    --color-surface: #1e2126;
-    --color-text: #eceef0;
-    --color-text-muted: #9aa1a9;
-    --color-line: #33383f;
-    --color-accent: #ef6b67;
-    --color-accent-soft: #3a2222;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
-  }
+  --ctl-accent: #dd3333;
+  --ctl-accent-dark: #b82727;
+  --ctl-text: #333333;
+  --ctl-muted: #6d6d6d;
+  --ctl-bg: #ffffff;
+  --ctl-card: #ffffff;
+  --ctl-border: #e8e8e8;
+  --ctl-line: #e3e3e3;
+  --ctl-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+  --ctl-col: 190px;
+  --ctl-gap: 30px;
 }
 
 * {
@@ -29,171 +18,280 @@
 
 body {
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--ctl-bg);
+  color: var(--ctl-text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
-.timeline-wrap {
-  max-width: 780px;
+.ctl-wrap {
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 48px 20px 96px;
+  padding: 56px 24px 100px;
 }
 
-.timeline-header {
+.ctl-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
-.timeline-header h1 {
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  margin: 0 0 8px;
+.ctl-header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin: 0 0 10px;
 }
 
-.timeline-header p {
-  color: var(--color-text-muted);
+.ctl-header p {
   margin: 0;
+  color: var(--ctl-muted);
 }
 
-.timeline-filters {
+.ctl-filters {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 40px;
+  margin-bottom: 56px;
 }
 
-.filter-btn {
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-  color: var(--color-text);
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 0.9rem;
+.ctl-filter {
+  border: 1px solid var(--ctl-border);
+  background: #fff;
+  color: var(--ctl-text);
+  padding: 8px 18px;
+  border-radius: 3px;
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.filter-btn:hover {
-  border-color: var(--color-accent);
+.ctl-filter:hover {
+  border-color: var(--ctl-accent);
+  color: var(--ctl-accent);
 }
 
-.filter-btn.is-active {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+.ctl-filter.is-active {
+  background: var(--ctl-accent);
+  border-color: var(--ctl-accent);
   color: #fff;
 }
 
-.timeline {
+/* ---- timeline ---- */
+
+.ctl-timeline {
   position: relative;
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 28px;
+  padding: 10px 0 20px;
 }
 
-.timeline::before {
-  content: "";
+.ctl-line {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 6px;
-  width: 2px;
-  background: var(--color-line);
+  top: 0;
+  bottom: 0;
+  left: var(--ctl-col);
+  width: 3px;
+  margin-left: -1px;
+  background: var(--ctl-line);
 }
 
-.timeline-item {
+.ctl-year {
   position: relative;
-  padding-bottom: 32px;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  margin: 0 0 34px;
+  padding-left: calc(var(--ctl-col) + var(--ctl-gap));
 }
 
-.timeline-item.is-visible {
+.ctl-year span {
+  display: inline-block;
+  min-width: 78px;
+  margin-left: calc(-1 * var(--ctl-gap) - 39px);
+  padding: 5px 14px;
+  background: var(--ctl-accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  border-radius: 3px;
+}
+
+.ctl-item {
+  position: relative;
+  margin-bottom: 38px;
+  padding-left: calc(var(--ctl-col) + var(--ctl-gap));
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.ctl-item.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.timeline-item.is-hidden {
+.ctl-item.is-hidden,
+.ctl-year.is-hidden {
   display: none;
 }
 
-.timeline-item:last-child {
-  padding-bottom: 0;
-}
-
-.timeline-marker {
+.ctl-date {
   position: absolute;
-  left: -28px;
-  top: 6px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--color-surface);
-  border: 2px solid var(--color-accent);
+  left: 0;
+  top: 16px;
+  width: calc(var(--ctl-col) - 26px);
+  text-align: right;
 }
 
-.timeline-card {
-  background: var(--color-surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 18px 20px;
-}
-
-.timeline-date {
+.ctl-date span {
   display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--color-accent);
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--ctl-accent);
+  color: var(--ctl-accent);
+  font-size: 1.05rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 6px;
+  letter-spacing: 0.02em;
 }
 
-.timeline-title {
-  margin: 0 0 8px;
-  font-size: 1.1rem;
+.ctl-dot {
+  position: absolute;
+  left: var(--ctl-col);
+  top: 22px;
+  width: 15px;
+  height: 15px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--ctl-accent);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(221, 51, 51, 0.25);
 }
 
-.timeline-text {
-  margin: 0 0 12px;
-  color: var(--color-text-muted);
+.ctl-card {
+  position: relative;
+  background: var(--ctl-card);
+  border: 1px solid var(--ctl-border);
+  border-radius: 6px;
+  box-shadow: var(--ctl-shadow);
+  padding: 22px 24px;
+}
+
+.ctl-card::before,
+.ctl-card::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.ctl-card::before {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+  border-color: transparent var(--ctl-border) transparent transparent;
+}
+
+.ctl-card::after {
+  left: -10px;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent var(--ctl-card) transparent transparent;
+}
+
+.ctl-title {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ctl-title a {
+  color: var(--ctl-text);
+  text-decoration: none;
+}
+
+.ctl-title a:hover {
+  color: var(--ctl-accent);
+}
+
+.ctl-media {
+  margin: 0 0 14px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ctl-media img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.ctl-excerpt {
+  margin: 0 0 14px;
+  color: var(--ctl-muted);
   font-size: 0.95rem;
 }
 
-.timeline-tag {
+.ctl-more {
   display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  background: var(--color-accent-soft);
-  padding: 3px 10px;
-  border-radius: 999px;
+  color: var(--ctl-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
 }
 
-@media (max-width: 560px) {
-  .timeline-wrap {
-    padding: 32px 14px 64px;
+.ctl-more:hover {
+  color: var(--ctl-accent-dark);
+  text-decoration: underline;
+}
+
+/* ---- mobile ---- */
+
+@media (max-width: 760px) {
+  :root {
+    --ctl-col: 16px;
+    --ctl-gap: 28px;
   }
 
-  .timeline {
-    padding-left: 22px;
+  .ctl-wrap {
+    padding: 36px 16px 64px;
   }
 
-  .timeline-marker {
-    left: -22px;
-    width: 12px;
-    height: 12px;
+  .ctl-year {
+    padding-left: calc(var(--ctl-col) + var(--ctl-gap));
+    margin-bottom: 24px;
   }
 
-  .timeline-card {
-    padding: 14px 16px;
+  .ctl-year span {
+    margin-left: 0;
+  }
+
+  .ctl-item {
+    padding-left: calc(var(--ctl-col) + var(--ctl-gap));
+  }
+
+  .ctl-date {
+    position: static;
+    width: auto;
+    text-align: left;
+    margin-bottom: 10px;
+  }
+
+  .ctl-date span {
+    font-size: 0.95rem;
+  }
+
+  .ctl-dot {
+    top: 6px;
+  }
+
+  .ctl-card {
+    padding: 18px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .timeline-item {
+  .ctl-item {
     opacity: 1;
     transform: none;
     transition: none;
