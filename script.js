@@ -10,13 +10,31 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
-  function revealOnScroll() {
+  let observer = null;
+
+  // Sides alternate over the items still on screen, so a filtered timeline
+  // keeps a left/right rhythm instead of stacking on one side.
+  function assignSides() {
+    let index = 0;
+    items.forEach((item) => {
+      if (item.classList.contains("is-hidden")) return;
+      item.classList.toggle("is-left", index % 2 === 0);
+      item.classList.toggle("is-right", index % 2 === 1);
+      index += 1;
+    });
+  }
+
+  function revealAll() {
+    items.forEach((item) => item.classList.add("is-visible"));
+  }
+
+  function observeItems() {
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      items.forEach((item) => item.classList.add("is-visible"));
+      revealAll();
       return;
     }
 
-    const observer = new IntersectionObserver(
+    observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -35,9 +53,7 @@
     items.forEach((item) => {
       const matches = category === "all" || item.dataset.category === category;
       item.classList.toggle("is-hidden", !matches);
-      if (matches) {
-        item.classList.add("is-visible");
-      }
+      if (matches) item.classList.add("is-visible");
     });
 
     // A year marker only stays when at least one item below it is still shown.
@@ -53,6 +69,8 @@
       }
       year.classList.toggle("is-hidden", !hasVisibleItem);
     });
+
+    assignSides();
   }
 
   function initFilters() {
@@ -65,6 +83,7 @@
     });
   }
 
-  revealOnScroll();
+  assignSides();
+  observeItems();
   initFilters();
 })();
