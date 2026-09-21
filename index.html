@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compact Timeline</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<main class="timeline-wrap">
+  <header class="timeline-header">
+    <h1>Onze geschiedenis</h1>
+    <p>Een compacte, verticale tijdlijn met filters per categorie.</p>
+  </header>
+
+  <nav class="timeline-filters" aria-label="Filter op categorie">
+    <button class="filter-btn is-active" data-filter="all">Alles</button>
+    <button class="filter-btn" data-filter="oprichting">Oprichting</button>
+    <button class="filter-btn" data-filter="product">Product</button>
+    <button class="filter-btn" data-filter="team">Team</button>
+    <button class="filter-btn" data-filter="milestone">Mijlpaal</button>
+  </nav>
+
+  <ol class="timeline" id="timeline">
+
+    <li class="timeline-item" data-category="oprichting">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <span class="timeline-date">Januari 2018</span>
+        <h2 class="timeline-title">Het idee ontstaat</h2>
+        <p class="timeline-text">Wat begon als een side-project op een zolderkamer groeide uit tot een plan voor een volwaardig product.</p>
+        <span class="timeline-tag">Oprichting</span>
+      </div>
+    </li>
+
+    <li class="timeline-item" data-category="oprichting">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <span class="timeline-date">Juni 2018</span>
+        <h2 class="timeline-title">Bedrijf officieel opgericht</h2>
+        <p class="timeline-text">Inschrijving bij de Kamer van Koophandel en de eerste kantoorruimte gehuurd.</p>
+        <span class="timeline-tag">Oprichting</span>
+      </div>
+    </li>
+
+    <li class="timeline-item" data-category="product">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <span class="timeline-date">Maart 2019</span>
+        <h2 class="timeline-title">Eerste versie live</h2>
+        <p class="timeline-text">Na maanden bouwen ging de eerste publieke versie van het product live voor een kleine groep testgebruikers.</p>
+        <span class="timeline-tag">Product</span>
+      </div>
+    </li>
+
+    <li class="timeline-item" data-category="team">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <span class="timeline-date">November 2019</span>
+        <h2 class="timeline-title">Eerste medewerkers</h2>
+        <p class="timeline-text">Het team groeide van twee naar zes personen, met de eerste developers en een designer.</p>
+        <span class="timeline-tag">Team</span>
+      </div>
+    </li>
+
+    <li class="timeline-item" data-category="milestone">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <span class="timeline-date">Augustus 2020</span>
+        <h2 class="timeline-title">10.000 gebruikers</h2>
+        <p class="timeline-text">Een belangrijke mijlpaal: de teller tikte de 10.000 actieve gebruikers aan.</p>
+        <span class="timeline-tag">Mijlpaal</span>
+      </div>
+    </li>
+
+    <li class="timeline-item" data-category="product">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <span class="timeline-date">Mei 2021</span>
+        <h2 class="timeline-title">Grote productlancering 2.0</h2>
+        <p class="timeline-text">Een volledig vernieuwde versie met nieuwe interface, snellere prestaties en mobiele app.</p>
+        <span class="timeline-tag">Product</span>
+      </div>
+    </li>
+
+    <li class="timeline-item" data-category="team">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <span class="timeline-date">Februari 2023</span>
+        <h2 class="timeline-title">Nieuw kantoor</h2>
+        <p class="timeline-text">Het team is inmiddels gegroeid naar 25 medewerkers en verhuisde naar een groter kantoor.</p>
+        <span class="timeline-tag">Team</span>
+      </div>
+    </li>
+
+    <li class="timeline-item" data-category="milestone">
+      <div class="timeline-marker" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <span class="timeline-date">September 2026</span>
+        <h2 class="timeline-title">Vandaag</h2>
+        <p class="timeline-text">Nog steeds groeiend, met dank aan alle gebruikers en klanten die vanaf het begin vertrouwen gaven.</p>
+        <span class="timeline-tag">Mijlpaal</span>
+      </div>
+    </li>
+
+  </ol>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
